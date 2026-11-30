@@ -1,29 +1,44 @@
-const selectOdds = function(numbers) {}
+const { test } = require("./test");
 
-const findLongestString = function(strings) {}
+const selectOdds = function (numbers) {
+    const odds = [];
 
-const halveNumbers = function(numbers) {}
+    for (const number of numbers) {
+        if (number % 2 !== 0) odds.push(number);
+    }
 
-const selectStudentsAbove30 = function(students) {}
+    return odds;
+};
 
-const joinWithSpaces = function(strings) {}
+test("positive numbers", selectOdds, [1, 2, 3, 4], [1, 3]);
+test("Negative numbers", selectOdds, [-1, -2, -3, -4], [-1, -3]);
+test("Zeros", selectOdds, [0, 0, 0, 0], []);
+test("Empty array", selectOdds, [], []);
 
-const reverseArrays = function(arrays) {}
+const findLongestString = function (strings) { };
 
-const calculateProduct = function(numbers) {}
+const halveNumbers = function (numbers) { };
 
-const selectLongStrings = function(strings) {}
+const selectStudentsAbove30 = function (students) { };
 
-const findTopScorer = function(students) {}
+const joinWithSpaces = function (strings) { };
 
-const calculateSquareRoots = function(numbers) {}
+const reverseArrays = function (arrays) { };
 
-const selectArraysStartingWithZero = function(arrays) {}
+const calculateProduct = function (numbers) { };
 
-const findArrayWithLargestSum = function(arrays) {}
+const selectLongStrings = function (strings) { };
 
-const convertToUppercase = function(strings) {}
+const findTopScorer = function (students) { };
 
-const selectDistantPoints = function(points) {}
+const calculateSquareRoots = function (numbers) { };
 
-const addBonusMarks = function(students) {}
+const selectArraysStartingWithZero = function (arrays) { };
+
+const findArrayWithLargestSum = function (arrays) { };
+
+const convertToUppercase = function (strings) { };
+
+const selectDistantPoints = function (points) { };
+
+const addBonusMarks = function (students) { };
