@@ -1,5 +1,3 @@
-const { test } = require("./test");
-
 const selectOdds = function (numbers) {
     const odds = [];
 
@@ -9,11 +7,6 @@ const selectOdds = function (numbers) {
 
     return odds;
 };
-
-test("positive numbers", selectOdds, [1, 2, 3, 4], [1, 3]);
-test("Negative numbers", selectOdds, [-1, -2, -3, -4], [-1, -3]);
-test("Zeros", selectOdds, [0, 0, 0, 0], []);
-test("Empty array", selectOdds, [], []);
 
 const findLongestString = function (strings) { };
 
@@ -42,3 +35,8 @@ const convertToUppercase = function (strings) { };
 const selectDistantPoints = function (points) { };
 
 const addBonusMarks = function (students) { };
+
+
+module.exports = {
+    selectOdds,
+};
