@@ -82,7 +82,17 @@ const selectLongStrings = function (strings) {
     return longStrings;
 };
 
-const findTopScorer = function (students) { };
+const findTopScorer = function (students) {
+    if (students.length === 0) return [];
+
+    let topScorer = students[0];
+
+    for (const student of students) {
+        if (student.score > topScorer.score) topScorer = student;
+    }
+
+    return topScorer;
+};
 
 const calculateSquareRoots = function (numbers) { };
 

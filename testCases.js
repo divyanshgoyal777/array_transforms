@@ -79,11 +79,17 @@ const testCalculateProduct = function () {
     test("Negative numbers", calculateProduct, [-1, -2, -3, -6, -7], -252);
 };
 
-const testSelectLongStrings = function () {
-    printTitle("Select long strings");
-    test("Empty array", selectLongStrings, [], []);
-    test("Contain strings longer than 5", selectLongStrings, ["impossible", "possible", "no"], ["impossible", "possible"]);
-    test("Not contain strings longer than 5", selectLongStrings, ["imp", "pos", "no"], []);
+// const testSelectLongStrings = function () {
+//     printTitle("Select long strings");
+//     test("Empty array", selectLongStrings, [], []);
+//     test("Contain strings longer than 5", selectLongStrings, ["impossible", "possible", "no"], ["impossible", "possible"]);
+//     test("Not contain strings longer than 5", selectLongStrings, ["imp", "pos", "no"], []);
+// };
+
+const testFindTopScorer = function () {
+    printTitle("Find top scorer");
+    test("Empty array", findTopScorer, [], []);
+    test("Students", findTopScorer, [{ name: "A", score: 10 }, { name: "B", score: 30 }, { name: "C", score: 15 }], { name: "B", score: 30 });
 };
 
 // testSelectOdds();
@@ -93,8 +99,8 @@ const testSelectLongStrings = function () {
 // testJoinWithSpaces();
 // testReverseArrays();
 // testCalculateProduct();
-testSelectLongStrings();
-// testFindTopScorer();
+// testSelectLongStrings();
+testFindTopScorer();
 // testCalculateSquareRoots();
 // testSelectArraysStartingWithZero();
 // testFindArrayWithLargestSum();
