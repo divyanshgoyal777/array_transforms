@@ -1,16 +1,4 @@
-const isEqual = function (input, expected) {
-    if (input.length !== expected.length) {
-        return false;
-    };
-
-    for (let i = 0; i < input.length; i++) {
-        if (input[i] !== expected[i]) {
-            return false;
-        };
-    }
-
-    return true;
-};
+const { isEqual } = require("./deep_equality");
 
 const getSymbol = function (isPassed) {
     return isPassed ? "✅" : "❌";

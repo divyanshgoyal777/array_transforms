@@ -28,7 +28,15 @@ const halveNumbers = function (numbers) {
     return halveNums;
 };
 
-const selectStudentsAbove30 = function (students) { };
+const selectStudentsAbove30 = function (students) {
+    const selectedStudents = [];
+
+    for (const student of students) {
+        if (student.score > 30) selectedStudents.push(student);
+    }
+
+    return selectedStudents;
+};
 
 const joinWithSpaces = function (strings) { };
 
@@ -57,4 +65,5 @@ module.exports = {
     selectOdds,
     findLongestString,
     halveNumbers,
+    selectStudentsAbove30,
 };

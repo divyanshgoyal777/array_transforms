@@ -1,5 +1,5 @@
 const { test } = require("./test.js");
-const { selectOdds, findLongestString, halveNumbers } = require("./index.js");
+const { selectOdds, findLongestString, halveNumbers, selectStudentsAbove30 } = require("./index.js");
 
 const testSelectOdds = function () {
     test("Positive numbers", selectOdds, [1, 2, 3, 4], [1, 3]);
@@ -25,6 +25,18 @@ const testHalveNumbers = function () {
     test("Decimals Numbers", halveNumbers, [10.5, -10.5], [5.25, -5.25]);
 };
 
+const testSelectStudentsAbove30 = function () {
+    test("Empty array", selectStudentsAbove30, [], []);
+    test("All greater than 30", selectStudentsAbove30,
+        [{ name: "A", score: 35 }, { name: "B", score: 40 }],
+        [{ name: "A", score: 35 }, { name: "B", score: 40 }]);
+    test("All less than 30", selectStudentsAbove30, [{ name: "A", score: 5 }, { name: "A", score: 5 }], []);
+    test("Mix one", selectStudentsAbove30,
+        [{ name: "A", score: 15 }, { name: "B", score: 30 }, { name: "C", score: 100 }],
+        [{ name: "C", score: 100 }]);
+};
+
 // testSelectOdds();
 // testFindLongestString();
-testHalveNumbers();
+// testHalveNumbers();
+testSelectStudentsAbove30();
