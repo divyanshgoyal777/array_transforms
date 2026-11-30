@@ -17,6 +17,7 @@ const testFindLongestString = function () {
 };
 
 const testHalveNumbers = function () {
+    test("Empty array", halveNumbers, [], []);
     test("Zeroes", halveNumbers, [0, 0, 0], [0, 0, 0]);
     test("Positive Numbers", halveNumbers, [10, 20, 31], [5, 10, 15.5]);
     test("Negative Numbers", halveNumbers, [-10, -20, -31], [-5, -10, -15.5]);
