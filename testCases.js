@@ -1,5 +1,5 @@
 const { test } = require("./test.js");
-const { selectOdds } = require("./index.js");
+const { selectOdds, findLongestString } = require("./index.js");
 
 const testSelectOdds = function () {
     test("Positive numbers", selectOdds, [1, 2, 3, 4], [1, 3]);
@@ -9,4 +9,12 @@ const testSelectOdds = function () {
     test("Empty array", selectOdds, [], []);
 };
 
-testSelectOdds();
+const testfindLongestString = function () {
+    test("Empty array", findLongestString, [], "");
+    test("Array with empty string", findLongestString, ["", ""], "");
+    test("Array of strings", findLongestString, ["this", "amazing", "assignment", "rocks"], "assignment");
+    test("Array of same strings", findLongestString, ["this", "this", "this", "this"], "this");
+};
+
+// testSelectOdds();
+testfindLongestString();

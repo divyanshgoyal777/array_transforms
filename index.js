@@ -8,7 +8,15 @@ const selectOdds = function (numbers) {
     return odds;
 };
 
-const findLongestString = function (strings) { };
+const findLongestString = function (strings) {
+    let longestString = "";
+
+    for (const string of strings) {
+        if (longestString.length < string.length) longestString = string;
+    }
+
+    return longestString;
+};
 
 const halveNumbers = function (numbers) { };
 
@@ -39,4 +47,5 @@ const addBonusMarks = function (students) { };
 
 module.exports = {
     selectOdds,
+    findLongestString,
 };
