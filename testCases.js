@@ -1,5 +1,5 @@
 const { test } = require("./test.js");
-const { selectOdds, findLongestString } = require("./index.js");
+const { selectOdds, findLongestString, halveNumbers } = require("./index.js");
 
 const testSelectOdds = function () {
     test("Positive numbers", selectOdds, [1, 2, 3, 4], [1, 3]);
@@ -9,12 +9,21 @@ const testSelectOdds = function () {
     test("Empty array", selectOdds, [], []);
 };
 
-const testfindLongestString = function () {
+const testFindLongestString = function () {
     test("Empty array", findLongestString, [], "");
     test("Array with empty string", findLongestString, ["", ""], "");
     test("Array of strings", findLongestString, ["this", "amazing", "assignment", "rocks"], "assignment");
     test("Array of same strings", findLongestString, ["this", "this", "this", "this"], "this");
 };
 
+const testHalveNumbers = function () {
+    test("Zeroes", halveNumbers, [0, 0, 0], [0, 0, 0]);
+    test("Positive Numbers", halveNumbers, [10, 20, 31], [5, 10, 15.5]);
+    test("Negative Numbers", halveNumbers, [-10, -20, -31], [-5, -10, -15.5]);
+    test("Both positive and negative numbers", halveNumbers, [10, -10, -20, 20, -34, 31], [5, -5, -10, 10, -17, 15.5]);
+    test("Decimals Numbers", halveNumbers, [10.5, -10.5], [5.25, -5.25]);
+};
+
 // testSelectOdds();
-testfindLongestString();
+// testFindLongestString();
+testHalveNumbers();

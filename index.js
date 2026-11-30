@@ -12,14 +12,21 @@ const findLongestString = function (strings) {
     let longestString = "";
 
     for (const string of strings) {
-        // if (longestString.length < string.length) longestString = string;
         longestString = longestString.length < string.length ? string : longestString;
     }
 
     return longestString;
 };
 
-const halveNumbers = function (numbers) { };
+const halveNumbers = function (numbers) {
+    const halveNums = [];
+
+    for (const number of numbers) {
+        halveNums.push(number / 2);
+    }
+
+    return halveNums;
+};
 
 const selectStudentsAbove30 = function (students) { };
 
@@ -49,4 +56,5 @@ const addBonusMarks = function (students) { };
 module.exports = {
     selectOdds,
     findLongestString,
+    halveNumbers,
 };
