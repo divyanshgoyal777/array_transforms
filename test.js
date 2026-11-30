@@ -5,7 +5,7 @@ const getSymbol = function (isPassed) {
 };
 
 const getMessage = function (desc, isPassed, result, expected) {
-    const failureMsg = `\nActual: [${result}]\nExpected: [${expected}]`;
+    const failureMsg = `\nActual: ${result}\nExpected: ${expected}`;
     const message = isPassed ? desc : `${desc}${failureMsg}`;
 
     return `${getSymbol(isPassed)} | ${message}`;

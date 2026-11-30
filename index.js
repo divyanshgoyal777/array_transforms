@@ -62,7 +62,17 @@ const reverseArrays = function (arrays) {
     return reversedArray;
 };
 
-const calculateProduct = function (numbers) { };
+const calculateProduct = function (numbers) {
+    if (numbers.length === 0) return [];
+
+    let product = 1;
+
+    for (const number of numbers) {
+        product *= number;
+    }
+
+    return product;
+};
 
 const selectLongStrings = function (strings) { };
 
@@ -88,4 +98,5 @@ module.exports = {
     selectStudentsAbove30,
     joinWithSpaces,
     reverseArrays,
+    calculateProduct
 };
