@@ -12,7 +12,8 @@ const findLongestString = function (strings) {
     let longestString = "";
 
     for (const string of strings) {
-        if (longestString.length < string.length) longestString = string;
+        // if (longestString.length < string.length) longestString = string;
+        longestString = longestString.length < string.length ? string : longestString;
     }
 
     return longestString;
