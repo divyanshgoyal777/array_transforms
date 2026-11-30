@@ -50,7 +50,17 @@ const joinWithSpaces = function (strings) {
     return joinedString;
 };
 
-const reverseArrays = function (arrays) { };
+const reverseArrays = function (arrays) {
+    if (!Array.isArray(arrays)) return [];
+
+    const reversedArray = [];
+
+    for (const row of arrays) {
+        reversedArray.push(row.toReversed());
+    }
+
+    return reversedArray;
+};
 
 const calculateProduct = function (numbers) { };
 
@@ -77,4 +87,5 @@ module.exports = {
     halveNumbers,
     selectStudentsAbove30,
     joinWithSpaces,
+    reverseArrays,
 };

@@ -1,5 +1,5 @@
 const { test } = require("./test.js");
-const { selectOdds, findLongestString, halveNumbers, selectStudentsAbove30, joinWithSpaces } = require("./index.js");
+const { selectOdds, findLongestString, halveNumbers, selectStudentsAbove30, joinWithSpaces, reverseArrays } = require("./index.js");
 
 const testSelectOdds = function () {
     test("Positive numbers", selectOdds, [1, 2, 3, 4], [1, 3]);
@@ -42,8 +42,15 @@ const testJoinWithSpaces = function () {
     test("Array of strings with spaces", joinWithSpaces, ["This", " ", "is", "cool", " "], "This   is cool  ");
 };
 
+const testReverseArrays = function () {
+    test("Empty array", reverseArrays, [], []);
+    // test("1D array", reverseArrays, [1, 2, 3], [3, 2, 1]);
+    test("Nested array", reverseArrays, [[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[3, 2, 1], [6, 5, 4], [9, 8, 7]]);
+};
+
 // testSelectOdds();
 // testFindLongestString();
 // testHalveNumbers();
 // testSelectStudentsAbove30();
-testJoinWithSpaces();
+// testJoinWithSpaces();
+testReverseArrays();
