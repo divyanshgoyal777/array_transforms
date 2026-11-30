@@ -73,7 +73,13 @@ const calculateProduct = function (numbers) {
 };
 
 const selectLongStrings = function (strings) {
+    const longStrings = [];
 
+    for (const string of strings) {
+        if (string.length > 5) longStrings.push(string);
+    }
+
+    return longStrings;
 };
 
 const findTopScorer = function (students) { };

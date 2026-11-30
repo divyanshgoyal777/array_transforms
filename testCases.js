@@ -81,10 +81,9 @@ const testCalculateProduct = function () {
 
 const testSelectLongStrings = function () {
     printTitle("Select long strings");
-    test("Empty array", calculateProduct, [], []);
-    test("Zeros", calculateProduct, [0, 0, 0], 0);
-    test("Positive numbers", calculateProduct, [1, 2, 3, 6], 36);
-    test("Negative numbers", calculateProduct, [-1, -2, -3, -6, -7], -252);
+    test("Empty array", selectLongStrings, [], []);
+    test("Contain strings longer than 5", selectLongStrings, ["impossible", "possible", "no"], ["impossible", "possible"]);
+    test("Not contain strings longer than 5", selectLongStrings, ["imp", "pos", "no"], []);
 };
 
 // testSelectOdds();
