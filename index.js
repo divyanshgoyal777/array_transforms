@@ -38,7 +38,17 @@ const selectStudentsAbove30 = function (students) {
     return selectedStudents;
 };
 
-const joinWithSpaces = function (strings) { };
+const joinWithSpaces = function (strings) {
+    if (strings.length === 0) return "";
+
+    let joinedString = strings[0];
+
+    for (let i = 1; i < strings.length; i++) {
+        joinedString += " " + strings[i];
+    }
+
+    return joinedString;
+};
 
 const reverseArrays = function (arrays) { };
 
@@ -66,4 +76,5 @@ module.exports = {
     findLongestString,
     halveNumbers,
     selectStudentsAbove30,
+    joinWithSpaces,
 };
