@@ -1,113 +1,141 @@
-const selectOdds = function (numbers) {
-    const odds = [];
+const perform = function (operation, array) {
+    const result = [];
 
-    for (const number of numbers) {
-        if (number % 2 !== 0) odds.push(number);
+    for (const element of array) {
+        if (operation(element)) result.push(element);
     }
 
-    return odds;
+    return result;
 };
 
-const findLongestString = function (strings) {
-    let longestString = "";
+const transform = function (operation, array) {
+    const result = [];
 
-    for (const string of strings) {
-        longestString = longestString.length < string.length ? string : longestString;
+    for (const element of array) {
+        result.push(operation(element));
     }
 
-    return longestString;
+    return result;
 };
 
-const halveNumbers = function (numbers) {
-    const halveNums = [];
+const performFindMaximum = function (operation, array) {
+    let result;
+    let maximum = -Infinity;
 
-    for (const number of numbers) {
-        halveNums.push(number / 2);
+    for (const element of array) {
+        const value = operation(element);
+
+        if (value > maximum) {
+            maximum = value;
+            result = element;
+        }
     }
 
-    return halveNums;
+    return result;
 };
 
-const selectStudentsAbove30 = function (students) {
-    const selectedStudents = [];
+const performReduce = function (operation, array, initialValue) {
+    let result = initialValue;
 
-    for (const student of students) {
-        if (student.score > 30) selectedStudents.push(student);
+    for (const element of array) {
+        result = operation(result, element);
     }
 
-    return selectedStudents;
+    return result;
+};
+
+const selectOdds = function (number) {
+    return number % 2 !== 0;
+};
+
+const selectStudentsAbove30 = function (student) {
+    return student.score > 30;
+};
+
+const selectLongStrings = function (string) {
+    return string.length > 5;
+};
+
+const selectArraysStartingWithZero = function (array) {
+    return array[0] === 0;
+};
+
+const selectDistantPoints = function (point) {
+    return Math.abs(point[0] - point[1]) >= 5;
+};
+
+const halveNumbers = function (number) {
+    return number / 2;
+};
+
+const reverseArrays = function (array) {
+    return array.toReversed();
+};
+
+const calculateSquareRoots = function (number) {
+    return Math.sqrt(number);
+};
+
+const convertToUppercase = function (string) {
+    return string.toUpperCase();
+};
+
+const findLongestString = function (string) {
+    return string.length;
+};
+
+const findTopScorer = function (student) {
+    return student.score;
 };
 
 const joinWithSpaces = function (strings) {
-    if (strings.length === 0) return "";
+    let joinedString = "";
 
-    let joinedString = strings[0];
+    for (let i = 0; i < strings.length; i++) {
+        if (i > 0) joinedString += " ";
 
-    for (let i = 1; i < strings.length; i++) {
-        joinedString += " " + strings[i];
+        joinedString += strings[i];
     }
 
     return joinedString;
 };
 
-const reverseArrays = function (arrays) {
-    if (!Array.isArray(arrays)) return [];
+const multiply = function (result, number) {
+    return result * number;
+};
 
-    const reversedArray = [];
-
-    for (const row of arrays) {
-        reversedArray.push(row.toReversed());
-    }
-
-    return reversedArray;
+const add = function (result, number) {
+    return result + number;
 };
 
 const calculateProduct = function (numbers) {
-    let product = 1;
-
-    for (const number of numbers) {
-        product *= number;
-    }
-
-    return product;
+    return performReduce(multiply, numbers, 1);
 };
 
-const selectLongStrings = function (strings) {
-    const longStrings = [];
-
-    for (const string of strings) {
-        if (string.length > 5) longStrings.push(string);
-    }
-
-    return longStrings;
+const sum = function (array) {
+    return performReduce(add, array, 0);
 };
 
-const findTopScorer = function (students) {
-    if (students.length === 0) return [];
+const findArrayWithLargestSum = function (arrays) {
+    if (arrays.length === 0) return [];
 
-    let topScorer = students[0];
-
-    for (const student of students) {
-        if (student.score > topScorer.score) topScorer = student;
-    }
-
-    return topScorer;
+    return performFindMaximum(sum, arrays);
 };
 
-const calculateSquareRoots = function (numbers) { };
+const addBonus = function (student) {
+    return { name: student.name, score: student.score + 10 };
+};
 
-const selectArraysStartingWithZero = function (arrays) { };
-
-const findArrayWithLargestSum = function (arrays) { };
-
-const convertToUppercase = function (strings) { };
-
-const selectDistantPoints = function (points) { };
-
-const addBonusMarks = function (students) { };
+const addBonusMarks = function (students) {
+    return transform(addBonus, students);
+};
 
 
 module.exports = {
+    perform,
+    transform,
+    performFindMaximum,
+    multiply,
     selectOdds,
     findLongestString,
     halveNumbers,

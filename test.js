@@ -11,14 +11,13 @@ const getMessage = function (desc, isPassed, result, expected) {
     return `${getSymbol(isPassed)} | ${message}`;
 };
 
-const test = function (desc, func, input, expected) {
-    const result = func(input);
+const test = function (desc, perform, operation, input, expected) {
+    const result = operation === undefined ? perform(input) : perform(operation, input);
     const isPassed = isEqual(result, expected);
     const message = getMessage(desc, isPassed, result, expected);
 
     console.log(message);
 };
-
 
 module.exports = {
     test
