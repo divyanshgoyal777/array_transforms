@@ -63,8 +63,6 @@ const reverseArrays = function (arrays) {
 };
 
 const calculateProduct = function (numbers) {
-    if (numbers.length === 0) return [];
-
     let product = 1;
 
     for (const number of numbers) {
@@ -74,7 +72,9 @@ const calculateProduct = function (numbers) {
     return product;
 };
 
-const selectLongStrings = function (strings) { };
+const selectLongStrings = function (strings) {
+
+};
 
 const findTopScorer = function (students) { };
 
@@ -98,5 +98,13 @@ module.exports = {
     selectStudentsAbove30,
     joinWithSpaces,
     reverseArrays,
-    calculateProduct
+    calculateProduct,
+    selectLongStrings,
+    findTopScorer,
+    calculateSquareRoots,
+    selectArraysStartingWithZero,
+    findArrayWithLargestSum,
+    convertToUppercase,
+    selectDistantPoints,
+    addBonusMarks,
 };
