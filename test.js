@@ -11,8 +11,8 @@ const getMessage = function (desc, isPassed, result, expected) {
     return `${getSymbol(isPassed)} | ${message}`;
 };
 
-const test = function (desc, perform, operation, input, expected) {
-    const result = operation === undefined ? perform(input) : perform(operation, input);
+const test = function (desc, fn, input, expected) {
+    const result = fn(input);
     const isPassed = isEqual(result, expected);
     const message = getMessage(desc, isPassed, result, expected);
 
